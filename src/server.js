@@ -1,0 +1,41 @@
+import express from 'express';
+import cors from 'cors';
+import { errors } from 'celebrate';
+import { logger } from './middleware/logger.js';
+import dotenv from 'dotenv';
+import { connectMongoDB } from './db/connectMongoDB.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import { notFoundHandler } from './middleware/notFoundHandler.js';
+import cookieParser from 'cookie-parser';
+
+import helmet from 'helmet';
+import articlesRouters from './routes/articlesRoutes.js';
+import authRouters from './routes/articlesRoutes.js';
+import usersRouters from './routes/articlesRoutes.js';
+
+dotenv.config();
+
+const app = express();
+
+app.use(cors({ credentials: true }));
+app.use(helmet());
+app.use(cookieParser());
+app.use(express.json());
+app.use(logger);
+
+// routes
+app.use('/api', articlesRouters);
+app.use('/api', authRouters);
+app.use('/api', usersRouters);
+
+app.use(notFoundHandler);
+app.use(errors());
+app.use(errorHandler);
+
+await connectMongoDB();
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
