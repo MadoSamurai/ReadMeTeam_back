@@ -10,14 +10,14 @@ import cookieParser from 'cookie-parser';
 
 import helmet from 'helmet';
 import articlesRouters from './routes/articlesRoutes.js';
-import authRouters from './routes/articlesRoutes.js';
-import usersRouters from './routes/articlesRoutes.js';
+import authRouters from './routes/authRoutes.js';
+import usersRouters from './routes/usersRoutes.js';
 
 dotenv.config();
 
 const app = express();
 
-app.use(cors({ credentials: true }));
+app.use(cors({ origin: true, credentials: true }));
 app.use(helmet());
 app.use(cookieParser());
 app.use(express.json());
