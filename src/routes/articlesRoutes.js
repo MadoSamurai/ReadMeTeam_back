@@ -1,5 +1,10 @@
 import { Router } from 'express';
-import { getCategories } from '../controllers/articlesController.js';
+import { celebrate } from 'celebrate';
+import {
+  getCategories,
+  getRecommendedArticles,
+} from '../controllers/articlesController.js';
+import { getRecommendedSchema } from '../validations/articlesValidation.js';
 
 const router = Router();
 
@@ -8,9 +13,17 @@ const router = Router();
 
 router.get('/articles/categories', getCategories);
 
-// №5: роут /articles/:articleId став НИЖЧЕ за /articles/categories.
-// Якщо поставити його вище, Express сприйме "categories" як articleId,
-// і ендпоінт категорій перестане працювати.
+//Рекомендовані статті
+
+router.get(
+  '/articles/recommended',
+  celebrate(getRecommendedSchema),
+  getRecommendedArticles,
+);
+
+// №5: роут /articles/:articleId став НИЖЧЕ за /articles/categories
+// і /articles/recommended. Якщо поставити його вище, Express сприйме
+// "categories" або "recommended" як articleId, і ці ендпоінти перестануть працювати.
 
 
 
