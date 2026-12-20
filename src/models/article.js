@@ -34,6 +34,11 @@ const articleSchema = new Schema(
       enum: ['draft', 'published'],
       default: 'published',
     },
+    savedCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
   },
   { timestamps: true, versionKey: false }
 );
