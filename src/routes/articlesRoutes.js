@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { celebrate } from 'celebrate';
 import createError from 'http-errors';
 import { upload } from '../middleware/multer.js';
+import { getArticleByIdController } from '../controllers/articleDetailsController.js';
 import {
   getCategories,
   getRecommendedArticles,
@@ -30,5 +31,5 @@ router.get(
   celebrate(getRecommendedSchema),
   getRecommendedArticles,
 );
-
+router.get('/:articleId', getArticleByIdController);
 export default router;
