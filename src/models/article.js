@@ -1,5 +1,49 @@
 import { Schema, model } from 'mongoose';
+import { CATEGORY_TAGS } from '../constants/tags.js';
 
-const articleSchema = new Schema({});
+const articleSchema = new Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 200,
+    },
+    category: {
+      type: String,
+      enum: CATEGORY_TAGS,
+      required: true,
+    },
+    content: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 10,
+    },
+    cover: {
+      type: String,
+      default: '',
+    },
+    author: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: ['draft', 'published'],
+      default: 'published',
+    },
+    savedCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+  },
+  { timestamps: true },
+);
 
+articleSchema.index({ category: 1 });
 export const Article = model('Article', articleSchema);
