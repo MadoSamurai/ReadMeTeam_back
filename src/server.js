@@ -24,7 +24,7 @@ app.use(express.json());
 app.use(logger);
 
 // routes
-app.use('/api', articlesRouters);
+app.use('/api/articles', articlesRouters);
 app.use('/api', authRouters);
 app.use('/api', usersRouters);
 
