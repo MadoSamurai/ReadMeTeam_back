@@ -14,9 +14,6 @@ export const getCategories = async (req, res) => {
 
 //Рекомендовані статті
 
-// TODO: у модель Article треба додати savedCount: { type: Number, default: 0 }.
-// Поки його немає, сортування йде тільки за датою створення.
-
 export const getRecommendedArticles = async (req, res) => {
     const { category } = req.query;
     const page = Number(req.query.page) || 1;
@@ -24,7 +21,7 @@ export const getRecommendedArticles = async (req, res) => {
     const skip = (page - 1) * perPage;
 
     // чернетки (status: 'draft') у рекомендації не потрапляють
-    const filter = { category, status: { $ne: 'draft' } };
+    const filter = { category, status: 'published' };
 
     const [totalItems, articles] = await Promise.all([
         Article.countDocuments(filter),
@@ -43,14 +40,26 @@ export const createArticle = async (req, res, next) => {
   try {
     const { title, category, content, status } = req.body;
 
-    if (!title || !title.trim()) {
+    if (typeof title !== 'string' || !title.trim()) {
       throw createError(400, 'Title is required');
     }
-    if (!category || !isValidObjectId(category)) {
+    if (title.trim().length < 3 || title.trim().length > 200) {
+      throw createError(400, 'Title must be between 3 and 200 characters');
+    }
+    if (typeof category !== 'string' || !isValidObjectId(category)) {
       throw createError(400, 'Valid category ID is required');
     }
-    if (!content || !content.trim()) {
+    if (typeof content !== 'string' || !content.trim()) {
       throw createError(400, 'Article content is required');
+    }
+    if (content.trim().length < 10) {
+      throw createError(400, 'Article content must be at least 10 characters');
+    }
+    if (status !== undefined && !['draft', 'published'].includes(status)) {
+      throw createError(400, 'Status must be "draft" or "published"');
+    }
+    if (!(await Category.exists({ _id: category }))) {
+      throw createError(400, 'Category does not exist');
     }
 
     let coverUrl = '';

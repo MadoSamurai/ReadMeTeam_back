@@ -23,10 +23,10 @@ const uploadArticleCover = (req, res, next) => {
 
 router.post('/', uploadArticleCover, createArticle);
 
-router.get('/articles/categories', getCategories);
+router.get('/categories', getCategories);
 
 router.get(
-  '/articles/recommended',
+  '/recommended',
   celebrate(getRecommendedSchema),
   getRecommendedArticles,
 );
