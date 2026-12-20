@@ -1,5 +1,41 @@
 import { Schema, model } from 'mongoose';
 
-const articleSchema = new Schema({});
+const articleSchema = new Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 200,
+    },
+    category: {
+      type: Schema.Types.ObjectId,
+      ref: 'Category',
+      required: true,
+    },
+    content: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 10,
+    },
+    cover: {
+      type: String,
+      default: '',
+    },
+    author: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      default: null, // максим,поменяй на required: true, когда придет authenticate.js
+    },
+    status: {
+      type: String,
+      enum: ['draft', 'published'],
+      default: 'published',
+    },
+  },
+  { timestamps: true, versionKey: false }
+);
 
 export const Article = model('Article', articleSchema);
