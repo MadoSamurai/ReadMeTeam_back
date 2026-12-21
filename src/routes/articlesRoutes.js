@@ -1,9 +1,11 @@
 import { Router } from 'express';
 import { celebrate } from 'celebrate';
+import { getAllArticlesSchema } from '../validations/articlesValidation.js';
 import createError from 'http-errors';
 import { upload } from '../middleware/multer.js';
 import { getArticleByIdController } from '../controllers/articleDetailsController.js';
 import {
+  getAllArticles,
   getCategories,
   getRecommendedArticles,
   createArticle,
@@ -11,6 +13,8 @@ import {
 import { getRecommendedSchema } from '../validations/articlesValidation.js';
 
 const router = Router();
+
+router.get('/', celebrate(getAllArticlesSchema), getAllArticles);
 
 const uploadArticleCover = (req, res, next) => {
   upload.single('cover')(req, res, (err) => {

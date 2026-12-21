@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import { CATEGORY_TAGS } from '../constants/tags.js';
 
 const articleSchema = new Schema(
   {
@@ -10,8 +11,8 @@ const articleSchema = new Schema(
       maxlength: 200,
     },
     category: {
-      type: Schema.Types.ObjectId,
-      ref: 'Category',
+      type: String,
+      enum: CATEGORY_TAGS,
       required: true,
     },
     content: {
@@ -27,7 +28,7 @@ const articleSchema = new Schema(
     author: {
       type: Schema.Types.ObjectId,
       ref: 'User',
-      default: null, // максим,поменяй на required: true, когда придет authenticate.js
+      default: null, // поменяй на required: true, когда придет authenticate.js
     },
     status: {
       type: String,
@@ -40,7 +41,9 @@ const articleSchema = new Schema(
       min: 0,
     },
   },
-  { timestamps: true, versionKey: false }
+  { timestamps: true, versionKey: false },
 );
 
+articleSchema.index({ category: 1 });
 export const Article = model('Article', articleSchema);
+  
