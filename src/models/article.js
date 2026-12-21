@@ -28,8 +28,7 @@ const articleSchema = new Schema(
     author: {
       type: Schema.Types.ObjectId,
       ref: 'User',
-      default: null,
-      required: true,
+      default: null, // поменяй на required: true, когда придет authenticate.js
     },
     status: {
       type: String,
@@ -42,8 +41,9 @@ const articleSchema = new Schema(
       min: 0,
     },
   },
-  { timestamps: true },
+  { timestamps: true, versionKey: false },
 );
 
 articleSchema.index({ category: 1 });
 export const Article = model('Article', articleSchema);
+  
