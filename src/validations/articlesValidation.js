@@ -9,9 +9,9 @@ export const getAllArticlesSchema = {
     category: Joi.string().valid(...CATEGORY_TAGS),
     search: Joi.string().allow(''),
     type: Joi.string().valid('popular'),
+  }),
+};
 // валидация артиклей
-
-
 
 const objectId = (value, helpers) =>
   isValidObjectId(value) ? value : helpers.message('Invalid id');

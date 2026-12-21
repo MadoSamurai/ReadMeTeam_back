@@ -1,8 +1,17 @@
+import { Category } from '../models/category.js';
 import { Article } from '../models/article.js';
-
+import createError from 'http-errors';
+import { isValidObjectId } from 'mongoose';
+import { saveFileToCloudinary } from '../utils/saveFileToCloudinary.js';
 
 export const getAllArticles = async (req, res) => {
-  const { page = 1, perPage = 10, category, search, type = 'popular' } = req.query;
+  const {
+    page = 1,
+    perPage = 10,
+    category,
+    search,
+    type = 'popular',
+  } = req.query;
   const skip = (page - 1) * perPage;
   const articlesQuery = Article.find({ status: 'published' });
 
@@ -18,9 +27,9 @@ export const getAllArticles = async (req, res) => {
       ],
     });
   }
-    if (type === 'popular') {
-        articlesQuery.sort({ savedCount: -1 });
-    } 
+  if (type === 'popular') {
+    articlesQuery.sort({ savedCount: -1 });
+  }
   const [totalArticles, articles] = await Promise.all([
     articlesQuery.clone().countDocuments(),
     articlesQuery.skip(skip).limit(perPage),
@@ -28,42 +37,37 @@ export const getAllArticles = async (req, res) => {
   const totalPages = Math.ceil(totalArticles / perPage);
 
   res.status(200).json({ page, perPage, totalArticles, totalPages, articles });
-import { Category } from "../models/category.js";
-import { Article } from "../models/article.js";
-import createError from 'http-errors';
-import { isValidObjectId } from 'mongoose';
-import { saveFileToCloudinary } from '../utils/saveFileToCloudinary.js';
-
+};
 
 //Категорії
 
 export const getCategories = async (req, res) => {
-    const categories = await Category.find().sort({ name: 1 });
-    res.status(200).json(categories);
+  const categories = await Category.find().sort({ name: 1 });
+  res.status(200).json(categories);
 };
 
 //Рекомендовані статті
 
 export const getRecommendedArticles = async (req, res) => {
-    const { category } = req.query;
-    const page = Number(req.query.page) || 1;
-    const perPage = Number(req.query.perPage) || 3;
-    const skip = (page - 1) * perPage;
+  const { category } = req.query;
+  const page = Number(req.query.page) || 1;
+  const perPage = Number(req.query.perPage) || 3;
+  const skip = (page - 1) * perPage;
 
-    // чернетки (status: 'draft') у рекомендації не потрапляють
-    const filter = { category, status: 'published' };
+  // чернетки (status: 'draft') у рекомендації не потрапляють
+  const filter = { category, status: 'published' };
 
-    const [totalItems, articles] = await Promise.all([
-        Article.countDocuments(filter),
-        Article.find(filter)
-            .sort({ savedCount: -1, createdAt: -1 })
-            .skip(skip)
-            .limit(perPage),
-    ]);
+  const [totalItems, articles] = await Promise.all([
+    Article.countDocuments(filter),
+    Article.find(filter)
+      .sort({ savedCount: -1, createdAt: -1 })
+      .skip(skip)
+      .limit(perPage),
+  ]);
 
-    const totalPages = Math.ceil(totalItems / perPage);
+  const totalPages = Math.ceil(totalItems / perPage);
 
-    res.status(200).json({ page, perPage, totalItems, totalPages, articles });
+  res.status(200).json({ page, perPage, totalItems, totalPages, articles });
 };
 
 export const createArticle = async (req, res, next) => {
