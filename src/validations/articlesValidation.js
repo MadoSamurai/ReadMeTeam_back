@@ -13,13 +13,29 @@ export const getAllArticlesSchema = {
 };
 // валидация артиклей
 
-const objectId = (value, helpers) =>
-  isValidObjectId(value) ? value : helpers.message('Invalid id');
+const objectIdValidator = (value, helpers) => {
+  return !isValidObjectId(value) ? helpers.message("Invalid id format") : value;
+};
+
+
+export const saveArticlesSchema = {
+    [Segments.PARAMS]: Joi.object({
+        articleId: Joi.string().trim().custom(objectIdValidator).required(),
+    })
+};
+
+export const paginationQuerySchema = {
+    [Segments.QUERY]: Joi.object({
+        page: Joi.number().integer().min(1).default(1),
+        perPage: Joi.number().integer().min(1).default(6),
+    })
+}
+
 
 // Рекомендовані статті
 export const getRecommendedSchema = {
   [Segments.QUERY]: Joi.object({
-    category: Joi.string().custom(objectId).required(),
+    category: Joi.string().custom(objectIdValidator).required(),
     page: Joi.number().integer().min(1),
     perPage: Joi.number().integer().min(1).max(20),
   }),

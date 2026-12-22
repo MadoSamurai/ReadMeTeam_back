@@ -22,6 +22,15 @@ const userSchema = new Schema(
       type: String,
       default: 'https://ac.goit.global/fullstack/react/default-avatar.jpg',
     },
+   savedArticles: {
+  type: [
+    {
+      type: Schema.Types.ObjectId,
+      ref: 'Article',
+    },
+  ],
+  default: [],
+},
   },
   {
     timestamps: true,
