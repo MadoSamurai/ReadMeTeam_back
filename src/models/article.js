@@ -28,7 +28,7 @@ const articleSchema = new Schema(
     author: {
       type: Schema.Types.ObjectId,
       ref: 'User',
-      default: null, // поменяй на required: true, когда придет authenticate.js
+      required: true, 
     },
     status: {
       type: String,
