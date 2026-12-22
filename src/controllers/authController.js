@@ -5,7 +5,7 @@ import bcrypt from 'bcrypt';
 import { createSession, setSessionCookies } from '../services/auth.js';
 
 export const registerUser = async (req, res) => {
-  const { email, password } = req.body;
+  const { username, email, password } = req.body;
   const existingUser = await User.findOne({ email });
 
   if (existingUser) {
@@ -14,6 +14,7 @@ export const registerUser = async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
   const newUser = await User.create({
+    username,
     email,
     password: hashedPassword,
   });
