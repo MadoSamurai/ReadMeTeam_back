@@ -13,7 +13,7 @@ export const getAllArticles = async (req, res) => {
     type = 'popular',
   } = req.query;
   const skip = (page - 1) * perPage;
-  const articlesQuery = Article.find({ status: 'published' });
+  const articlesQuery = Article.find({});
 
   if (category) {
     articlesQuery.where('category').equals(category);
